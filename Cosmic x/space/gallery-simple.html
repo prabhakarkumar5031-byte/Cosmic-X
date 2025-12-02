@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Image Gallery | Cosmic X</title>
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/gallery.css">
+</head>
+<body>
+  <div class="preloader">
+    <div class="preloader-planet"></div>
+  </div>
+
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar__logo">Cosmic<span>Odyssey</span></div>
+    <nav class="navbar__links" id="navLinks">
+      <a href="dashboard.html">Dashboard</a>
+      <a href="planets.html">Planets</a>
+      <a href="missions.html">Missions</a>
+      <a href="astronauts.html">Astronauts</a>
+      <a href="quiz.html">Quiz</a>
+      <button class="navbar__user-toggle" id="userMenuToggle" type="button" aria-label="User menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="navbar__user-dropdown" id="userMenuDropdown">
+        <a href="profile.html">Profile</a>
+        <a href="settings.html">Settings</a>
+        <a href="gallery-simple.html" class="active">Image Gallery</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQ / Help</a>
+        <button type="button" class="navbar__user-logout" onclick="localStorage.removeItem('cosmic_current_user'); window.location.href='index.html';">Logout</button>
+      </div>
+    </nav>
+    <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="gallery">
+    <section class="section">
+      <div class="section__header">
+        <h2>Space Image Gallery</h2>
+        <p>Explore stunning images from NASA, Hubble, and space missions</p>
+      </div>
+
+      <div class="gallery__toolbar">
+        <div class="gallery__filters">
+          <button class="filter-btn active" data-category="all">All Images</button>
+          <button class="filter-btn" data-category="planets">Planets</button>
+          <button class="filter-btn" data-category="nebulae">Nebulae</button>
+          <button class="filter-btn" data-category="galaxies">Galaxies</button>
+          <button class="filter-btn" data-category="missions">Missions</button>
+          <button class="filter-btn" data-category="astronauts">Astronauts</button>
+        </div>
+        <div class="gallery__search">
+          <input type="search" id="gallerySearch" placeholder="Search images...">
+        </div>
+      </div>
+
+      <div class="gallery__grid" id="galleryGrid">
+        <!-- Images will be loaded here -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Image Modal -->
+  <div class="modal" id="imageModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="imageModal"></div>
+    <article class="modal__dialog image-modal">
+      <button class="modal__close" data-close="imageModal">×</button>
+      <div class="modal__content">
+        <img id="modalImage" src="" alt="">
+        <div class="image-info">
+          <h3 id="imageTitle"></h3>
+          <p id="imageDescription"></p>
+          <div class="image-meta">
+            <span id="imageCategory"></span>
+            <span id="imageDate"></span>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <!-- Only load main.js, skip guard.js -->
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/gallery.js"></script>
+</body>
+</html>

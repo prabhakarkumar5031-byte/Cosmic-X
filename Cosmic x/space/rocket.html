@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Build Your Rocket | Cosmic X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/rocket.css" />
+</head>
+<body class="starfield">
+  <div id="preloader" class="preloader">
+    <div class="preloader-planet"></div>
+  </div>
+
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar__logo">Cosmic<span>X</span></div>
+    <nav class="navbar__links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="rocket.html" class="active">Build Rocket</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="rocket section">
+    <div class="section__header">
+      <h2>Build Your Rocket</h2>
+      <p>Select parts and launch! Simple frontend mini-game.</p>
+    </div>
+
+    <section class="rocket__builder card card--glass">
+      <div class="rocket__controls">
+        <label>Stage
+          <select id="stageSelect">
+            <option value="small">Small</option>
+            <option value="medium">Medium</option>
+            <option value="heavy">Heavy</option>
+          </select>
+        </label>
+        <label>Fuel
+          <select id="fuelSelect">
+            <option value="solid">Solid</option>
+            <option value="liquid">Liquid</option>
+            <option value="hybrid">Hybrid</option>
+          </select>
+        </label>
+        <label>Payload
+          <select id="payloadSelect">
+            <option value="satellite">Satellite</option>
+            <option value="crew">Crew</option>
+            <option value="cargo">Cargo</option>
+          </select>
+        </label>
+        <button id="launchBtn" class="btn btn--primary btn--glow btn--sm">Launch</button>
+      </div>
+
+      <div class="rocket__scene">
+        <div class="rocket__sprite" id="rocketSprite"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/guard.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/rocket.js"></script>
+</body>
+</html>

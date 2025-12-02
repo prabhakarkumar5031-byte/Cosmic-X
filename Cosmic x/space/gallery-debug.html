@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery Debug | Cosmic X</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #04061e;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    
+    .debug-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    h1 {
+      color: #7f5cff;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .debug-info {
+      background: rgba(38, 255, 230, 0.1);
+      border: 1px solid #26ffe6;
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 20px;
+    }
+    
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    
+    .gallery-item {
+      background: rgba(127, 92, 255, 0.1);
+      border: 1px solid #7f5cff;
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    
+    .gallery-item:hover {
+      transform: scale(1.05);
+    }
+    
+    .gallery-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    
+    .gallery-item h3 {
+      padding: 15px;
+      margin: 0;
+      color: #26ffe6;
+    }
+    
+    .error {
+      color: #ff4444;
+      background: rgba(255, 68, 68, 0.1);
+      border: 1px solid #ff4444;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+    }
+    
+    .success {
+      color: #44ff44;
+      background: rgba(68, 255, 68, 0.1);
+      border: 1px solid #44ff44;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 10px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="debug-container">
+    <h1>Gallery Debug Test</h1>
+    
+    <div class="debug-info">
+      <h3>Debug Information</h3>
+      <p>✅ HTML loaded successfully</p>
+      <p id="js-status">⏳ JavaScript loading...</p>
+      <p id="data-status">⏳ Checking data...</p>
+      <p id="image-status">⏳ Testing images...</p>
+    </div>
+    
+    <div class="gallery-grid" id="galleryGrid">
+      <!-- Images will be loaded here -->
+    </div>
+    
+    <div id="errorLog"></div>
+  </div>
+
+  <script>
+    console.log("=== GALLERY DEBUG START ===");
+    
+    // Test basic JavaScript functionality
+    document.getElementById('js-status').innerHTML = '✅ JavaScript working';
+    
+    // Simple test images with different URLs
+    const TEST_IMAGES = [
+      {
+        id: 1,
+        title: "Earth from Space",
+        description: "Beautiful view of Earth from space",
+        category: "planets",
+        image: "https://picsum.photos/800/600?random=1",
+        date: "2023-01-15"
+      },
+      {
+        id: 2,
+        title: "Mars Surface",
+        description: "The red planet surface",
+        category: "planets",
+        image: "https://picsum.photos/800/600?random=2",
+        date: "2023-02-20"
+      },
+      {
+        id: 3,
+        title: "Space Station",
+        description: "International Space Station",
+        category: "missions",
+        image: "https://picsum.photos/800/600?random=3",
+        date: "2023-03-10"
+      },
+      {
+        id: 4,
+        title: "Astronaut",
+        description: "Astronaut in space",
+        category: "astronauts",
+        image: "https://picsum.photos/800/600?random=4",
+        date: "2023-04-05"
+      }
+    ];
+    
+    function testImages() {
+      console.log("Testing images...");
+      const grid = document.getElementById('galleryGrid');
+      const errorLog = document.getElementById('errorLog');
+      
+      if (!grid) {
+        errorLog.innerHTML += '<div class="error">Gallery grid not found!</div>';
+        return;
+      }
+      
+      document.getElementById('data-status').innerHTML = '✅ Data loaded';
+      
+      // Test each image
+      TEST_IMAGES.forEach((img, index) => {
+        console.log(`Testing image ${index + 1}: ${img.title}`);
+        
+        // Create test element
+        const testDiv = document.createElement('div');
+        testDiv.className = 'gallery-item';
+        testDiv.innerHTML = `
+          <img src="${img.image}" alt="${img.title}" onerror="this.onerror=null; this.src='https://picsum.photos/800/600?random=999'; console.error('Image failed: ${img.image}');">
+          <h3>${img.title}</h3>
+        `;
+        
+        grid.appendChild(testDiv);
+      });
+      
+      document.getElementById('image-status').innerHTML = '✅ Images rendered';
+      errorLog.innerHTML += '<div class="success">Gallery test completed!</div>';
+      
+      console.log("Gallery test completed!");
+    }
+    
+    // Run test when page loads
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', testImages);
+    } else {
+      testImages();
+    }
+    
+    console.log("=== GALLERY DEBUG END ===");
+  </script>
+</body>
+</html>

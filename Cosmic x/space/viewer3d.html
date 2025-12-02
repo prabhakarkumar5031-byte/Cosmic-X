@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Planet Viewer | Cosmic X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/viewer3d.css" />
+</head>
+<body class="starfield">
+  <div id="preloader" class="preloader">
+    <div class="preloader-planet"></div>
+  </div>
+
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar__logo">Cosmic<span>X</span></div>
+    <nav class="navbar__links" id="navLinks">
+      <a href="index.html">Home</a>
+      <a href="planets.html">Planets</a>
+      <a href="explore.html">Explore System</a>
+      <a href="viewer3d.html" class="active">3D Viewer</a>
+      <a href="dashboard.html">Dashboard</a>
+    </nav>
+    <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="viewer section">
+    <div class="section__header">
+      <h2>3D Planet Viewer</h2>
+      <p>This is a frontend stub. You can later plug in Three.js here.</p>
+    </div>
+
+    <section class="viewer__canvas" id="viewerCanvas">
+      <div class="viewer__planet"></div>
+    </section>
+  </main>
+
+  <script src="assets/js/guard.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/viewer3d.js"></script>
+</body>
+</html>
