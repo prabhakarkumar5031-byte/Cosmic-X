@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Signup | Cosmic X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/auth.css" />
+</head>
+<body class="starfield">
+  <div id="preloader" class="preloader">
+    <div class="preloader-planet"></div>
+  </div>
+
+  <main class="auth">
+    <section class="auth__card card card--glass">
+      <header class="auth__header">
+        <h1>Create your cosmic ID</h1>
+        <p>Sign up to save favorites and track your space journey.</p>
+      </header>
+
+      <form id="signupForm" class="auth__form" novalidate>
+        <div class="auth__field">
+          <label for="signupName">Full name</label>
+          <input type="text" id="signupName" required />
+          <small class="auth__error" id="signupNameError"></small>
+        </div>
+
+        <div class="auth__field">
+          <label for="signupEmail">Email</label>
+          <input type="email" id="signupEmail" required placeholder="you@example.com" />
+          <small class="auth__error" id="signupEmailError"></small>
+        </div>
+
+        <div class="auth__field auth__field--password">
+          <label for="signupPassword">Password</label>
+          <div class="auth__password-wrapper">
+            <input type="password" id="signupPassword" required minlength="6" />
+            <button type="button" class="auth__toggle" data-target="signupPassword">Show</button>
+          </div>
+          <div class="auth__strength" id="passwordStrength">
+            <div class="auth__strength-bar" id="strengthBar"></div>
+            <small id="strengthLabel">Password strength</small>
+          </div>
+          <small class="auth__error" id="signupPasswordError"></small>
+        </div>
+
+        <div class="auth__field">
+          <label for="profileImage">Profile picture URL (optional)</label>
+          <input type="url" id="profileImage" placeholder="https://..." />
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--glow auth__submit">Sign up</button>
+
+        <p class="auth__switch">Already have an account? <a href="login.html">Login</a></p>
+      </form>
+    </section>
+  </main>
+
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

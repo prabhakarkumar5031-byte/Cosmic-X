@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Planets | Cosmic X</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;500;600&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/global.css" />
+  <link rel="stylesheet" href="assets/css/planets.css" />
+</head>
+<body class="starfield">
+  <div id="preloader" class="preloader">
+    <div class="preloader-planet"></div>
+  </div>
+
+  <header class="navbar" id="mainNavbar">
+    <div class="navbar__logo">Cosmic<span>X</span></div>
+    <nav class="navbar__links" id="navLinks">
+      <a href="dashboard.html" id="navDashboard">Dashboard</a>
+      <a href="planets.html" class="active">Planets</a>
+      <a href="missions.html">Missions</a>
+      <a href="astronauts.html">Astronauts</a>
+      <a href="quiz.html">Quiz</a>
+      <button class="navbar__user-toggle" id="userMenuToggle" type="button" aria-label="User menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="navbar__user-dropdown" id="userMenuDropdown">
+        <a href="profile.html">Profile</a>
+        <a href="settings.html">Settings</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="faq.html">FAQ / Help</a>
+        <button type="button" class="navbar__user-logout" onclick="localStorage.removeItem('cosmic_current_user'); window.location.href='index.html';">Logout</button>
+      </div>
+    </nav>
+    <button class="navbar__toggle" id="navToggle" aria-label="Toggle navigation">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <main class="planets">
+    <section class="section">
+      <div class="section__header">
+        <h2>Solar System Planets</h2>
+        <p>Search, compare and favorite your home worlds.</p>
+      </div>
+
+      <div class="planets__toolbar">
+        <input type="search" id="planetSearch" placeholder="Search planet by name..." />
+      </div>
+
+      <div id="planetGrid" class="grid grid--4 planets__grid"></div>
+    </section>
+  </main>
+
+  <div class="modal" id="planetModal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="planetModal"></div>
+    <article class="modal__dialog card card--glass">
+      <button class="modal__close" data-close="planetModal">×</button>
+      <div class="modal__content" id="planetModalContent"></div>
+    </article>
+  </div>
+
+  <script src="assets/js/guard.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script src="assets/js/planets-test.js"></script>
+</body>
+</html>

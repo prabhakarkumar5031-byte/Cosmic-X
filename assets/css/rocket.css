@@ -1,0 +1,83 @@
+.rocket {
+  padding-top: calc(var(--nav-height) + 1.5rem);
+}
+
+.rocket__builder {
+  max-width: 640px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr);
+  gap: 1rem;
+}
+
+.rocket__controls label {
+  display: block;
+  font-size: 0.85rem;
+  margin-bottom: 0.7rem;
+}
+
+.rocket__controls select {
+  width: 100%;
+  margin-top: 0.2rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(4, 6, 30, 0.95);
+  color: var(--text-main);
+}
+
+.rocket__scene {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+}
+
+.rocket__sprite {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 100px;
+  border-radius: 20px 20px 6px 6px;
+  background: linear-gradient(180deg, #ffffff, #7f5cff);
+  box-shadow: 0 0 20px rgba(127, 92, 255, 0.9);
+}
+
+.rocket__sprite::after {
+  content: "";
+  position: absolute;
+  bottom: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 40px;
+  border-radius: 10px;
+  background: radial-gradient(circle at 50% 0%, #fff7cc, #ff6600);
+  opacity: 0;
+}
+
+.rocket__sprite--launch {
+  animation: rocketFly 2.5s ease-in forwards;
+}
+
+.rocket__sprite--launch::after {
+  animation: rocketFlame 0.2s linear infinite;
+}
+
+@keyframes rocketFly {
+  0% { transform: translate(-50%, 0); }
+  100% { transform: translate(-50%, -320px); }
+}
+
+@keyframes rocketFlame {
+  0% { opacity: 1; transform: translateX(-50%) scaleY(1); }
+  50% { opacity: 0.7; transform: translateX(-50%) scaleY(0.6); }
+  100% { opacity: 1; transform: translateX(-50%) scaleY(1); }
+}
+
+@media (max-width: 768px) {
+  .rocket__builder {
+    grid-template-columns: 1fr;
+  }
+}
